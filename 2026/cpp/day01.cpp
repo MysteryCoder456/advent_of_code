@@ -39,8 +39,15 @@ int main() {
     int first = pairs.rbegin()->id;
     int second = std::next(pairs.rbegin())->id;
     int third = std::next(std::next(pairs.rbegin()))->id;
-    int result = first * second * third;
-    std::cout << result << std::endl;
+    int mostCommonResult = first * second * third;
+    std::cout << "Part 1: " << mostCommonResult << std::endl;
+
+    // Get three least common IDs
+    first = pairs.begin()->id;
+    second = std::next(pairs.begin())->id;
+    third = std::next(std::next(pairs.begin()))->id;
+    int leastCommonResult = first * second * third;
+    std::cout << "Part 2: " << leastCommonResult << std::endl;
 
     return 0;
 }
