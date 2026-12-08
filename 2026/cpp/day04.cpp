@@ -1,6 +1,45 @@
+#include <fstream>
 #include <iostream>
+#include <vector>
 
 int main() {
-    std::cout << "TODO" << std::endl;
+    std::ifstream input("day04.txt");
+    std::string line;
+    std::vector<std::string> codes;
+    while (std::getline(input, line))
+        codes.emplace_back(line);
+    input.close();
+
+    int partOneResult = 0;
+    for (const auto &code : codes) {
+        size_t patLen;
+        for (patLen = 1; patLen < code.size(); patLen++) {
+            bool works = true;
+            std::string pattern(patLen, '?');
+
+            for (size_t i = 0; i < code.size(); i++) {
+                if (code[i] == '?')
+                    continue;
+                if (pattern[i % patLen] == '?') {
+                    pattern[i % patLen] = code[i];
+                    continue;
+                }
+                if (pattern[i % patLen] != code[i]) {
+                    works = false;
+                    break;
+                }
+            }
+
+            if (works)
+                break;
+        }
+        partOneResult += patLen;
+    }
+    std::cout << "Part 1: " << partOneResult << std::endl;
+
+    // TODO: part 2
+    int partTwoResult = 0;
+    std::cout << "Part 2: " << partTwoResult << std::endl;
+
     return 0;
 }
